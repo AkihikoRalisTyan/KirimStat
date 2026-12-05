@@ -54,14 +54,12 @@ export function Header({
         {/* Brand */}
         <div className="flex items-center gap-2.5">
           {!logoFailed ? (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
-              <img
-                src="/logo.png"
-                alt="Logo KirimStat"
-                onError={() => setLogoFailed(true)}
-                className="h-8 w-8 object-contain"
-              />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Logo KirimStat"
+              onError={() => setLogoFailed(true)}
+              className="h-11 w-auto shrink-0 object-contain sm:h-12"
+            />
           ) : (
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F96B07] text-white">
               <Truck className="h-4 w-4" />

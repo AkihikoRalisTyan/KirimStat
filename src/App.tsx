@@ -108,37 +108,15 @@ export function App() {
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        config={config}
-        activePresetId={activePresetId}
-        onApplyPreset={handleApplyPreset}
         onResetDefault={handleResetDefault}
       />
 
-      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
-        {/* Presentation Story Banner */}
-        <div className="mb-6 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-5 py-3.5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
-            Studi Kasus Bisnis
-          </p>
-          <p className="mt-1 text-sm font-medium text-[#18181B] sm:text-base">
-            “Kami sedang menguji coba kurir baru pada rute{' '}
-            <span className="font-bold text-[#EA580C]">Surabaya–Jakarta</span>{' '}
-            dengan anggaran terbatas. Dapatkah kita mempercayai uji coba kecil{' '}
-            <span className="font-mono font-bold text-[#18181B] tabular-nums">
-              {config.n} paket
-            </span>{' '}
-            untuk menjanjikan pengiriman{' '}
-            <span className="font-mono font-bold text-[#18181B] tabular-nums">
-              {config.slaTarget.toFixed(0)} jam
-            </span>{' '}
-            saat checkout, dan berapa banyak paket uji coba yang sebenarnya kita
-            butuhkan?”
-          </p>
-        </div>
-
+      <main className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8">
         {activeTab === 'simulator' && (
           <Tab1Simulator
             config={config}
+            activePresetId={activePresetId}
+            onApplyPreset={handleApplyPreset}
             onUpdateConfig={handleUpdateConfig}
             simulation={simulation}
             spotlightPilot={spotlightPilot}

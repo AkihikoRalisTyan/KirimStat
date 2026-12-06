@@ -1,0 +1,124 @@
+<div class="section">
+    <h2>4. Cara Pakai Tab 1: Panel Kiri &amp; Langkah 1</h2>
+    <div class="shot"><img src="../screenshots/01-step1-pilot.png" alt="Tab 1 Langkah 1"></div>
+    <p class="caption">Tampilan Tab 1 (Langkah 1): Skenario cepat di atas, pengaturan utama di kiri, dan hasil 1 sampel pilot di kanan.</p>
+
+    <h3>A. Tombol &amp; Penggeser di Panel Kiri (Apa Fungsinya?)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:27%">Kontrol / Tombol</th>
+                <th style="width:36%">Apa yang Terjadi Saat Dipakai?</th>
+                <th style="width:37%">Untuk Apa?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>4 Tombol Skenario (Atas)</b></td>
+                <td>Mengisi semua angka otomatis (Pilot Default n=10, Rekomendasi n=40, Kurir Lama A, Kurir Tidak Stabil).</td>
+                <td>Membandingkan kasus kurir baru, kurir stabil, dan kurir berantakan dengan 1 klik.</td>
+            </tr>
+            <tr>
+                <td><b>Slider Ukuran Sampel (n)</b></td>
+                <td>Mengubah jumlah paket percobaan dari 2 sampai 150 paket (bisa ketik sampai 300).</td>
+                <td>Melihat seberapa cepat rentang tebakan menyempit saat paket ditambah.</td>
+            </tr>
+            <tr>
+                <td><b>Tingkat Kepercayaan (90% / 95% / 99%)</b></td>
+                <td>Mengubah seberapa yakin kita ingin menebak rata-rata asli.</td>
+                <td>Melihat efeknya: makin tinggi persen keyakinan, rentang tebakan makin lebar.</td>
+            </tr>
+            <tr>
+                <td><b>Ragam Populasi (&sigma;)</b></td>
+                <td>Memilih <b>Tidak Diketahui (Uji t)</b> atau <b>Diketahui (Uji Z)</b>.</td>
+                <td>Menentukan rumus yang tepat. Kurir baru wajib pakai t karena sifatnya belum dikenal.</td>
+            </tr>
+            <tr>
+                <td><b>Pengaturan Populasi &amp; SLA</b></td>
+                <td>Menu lipat untuk mengubah &mu; (rata-rata asli), &sigma; (sebaran asli), target SLA, dan jumlah percobaan.</td>
+                <td>Menyesuaikan simulasi dengan kasus rute atau target jam kirim lainnya.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Cara Membaca Langkah 1 (Uji 1 Sampel Pilot)</h3>
+    <ol class="steps">
+        <li>Klik tombol oranye <b>Ambil 1 Sampel Baru</b> beberapa kali. Perhatikan angka <b>Rata-rata Sampel (X&#772;)</b> selalu berubah-ubah tiap diklik.</li>
+        <li>Lihat <b>3 Kartu Angka</b>: Kartu 1 adalah rata-rata sampel (X&#772;), Kartu 2 adalah sebaran sampel (S) dan persen paket tepat waktu, Kartu 3 adalah <b>Selang Kepercayaan</b>.</li>
+        <li>Lihat <b>Garis Visual</b>: titik oranye adalah X&#772;, garis hitam adalah rata-rata asli (&mu;). Jika batang berwarna <span class="pill g">Hijau</span> artinya tebakan kena &mu;. Jika <span class="pill r">Merah</span> artinya meleset.</li>
+        <li>Baca <b>Kotak Putusan</b> di bawah: kotak ini langsung menjawab apakah janji 48 jam aman, masih terlalu lebar, atau terlalu lambat.</li>
+    </ol>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Penduga Titik (X&#772;):</b> satu angka rata-rata dari paket percobaan saja. <b>Simpangan Baku (S):</b> ukuran seberapa jauh beda lama kirim antar paket (makin kecil makin stabil). <b>Margin Kesalahan (&plusmn;):</b> seberapa jauh tebakan bisa meleset ke kiri atau ke kanan.
+    </div>
+
+    <div class="say">
+        <b class="lbl">Yang Diucapkan Saat Demo</b>
+        "Coba lihat, dengan 10 paket saja, rata-rata sampel bisa berubah tiap kali saya klik Ambil 1 Sampel Baru. Karena rentangnya masih lebar, kita belum aman menjanjikan 48 jam di checkout."
+    </div>
+</div>
+
+<div class="section">
+    <h2>5. Cara Pakai Tab 1: Langkah 2 (Simulasi 100 Kali)</h2>
+    <p>
+        Klik tombol <b>2. Simulasi 100&times;</b> (atau tombol <b>Lanjut ke Langkah 2</b> di bawah).
+        Halaman ini membuktikan arti sebenarnya dari angka "Tingkat Kepercayaan 95%".
+    </p>
+    <div class="shot"><img src="../screenshots/02-step2-caterpillar.png" alt="Tab 1 Langkah 2 Plot Caterpillar"></div>
+    <p class="caption">Plot Caterpillar: 100 garis selang kepercayaan sekaligus terhadap garis vertikal rata-rata populasi (&mu; = 48 jam).</p>
+
+    <h3>Cara Menggunakan Langkah 2</h3>
+    <ol class="steps">
+        <li>Klik tombol <b>Ulangi 100 Percobaan</b> untuk mengocok ulang 100 uji coba sekaligus.</li>
+        <li>Lihat kartu <b>Cakupan Empiris</b>: menunjukkan berapa garis hijau yang menyentuh garis hitam &mu;. Pada tingkat kepercayaan 95%, angkanya akan selalu berada di sekitar 95 dari 100.</li>
+        <li>Perhatikan kartu <b>Nilai Kritis Aktif</b>: menampilkan angka pengali dari tabel distribusi t (atau Z) yang sedang dipakai.</li>
+    </ol>
+
+    <h3>Fitur Penting: Bandingkan Jika Salah Pakai Z</h3>
+    <p>
+        Centang kotak <b>Bandingkan jika salah pakai Z</b> di panel kiri saat mode <b>Ragam Tidak Diketahui</b> aktif.
+        Grafik langsung memunculkan garis abu-abu gelap untuk menunjukkan apa yang terjadi jika orang nekat memakai rumus Z pada sampel kecil (n=10).
+    </p>
+    <div class="shot"><img src="../screenshots/03-step2-wrong-z.png" alt="Bandingkan Salah Pakai Z"></div>
+    <p class="caption">Bukti under-coverage: Selang t (benar) menjaga cakupan sekitar 95%, sedangkan Selang Z (salah) turun karena rentangnya terlalu sempit.</p>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Plot Caterpillar:</b> gambar tumpukan garis selang kepercayaan dari banyak percobaan sekaligus (bentuknya mirip ulat bulu).<br>
+        <b>Cakupan Empiris:</b> persen tebakan yang benar-benar mengenai angka asli setelah percobaan diulang 100 kali.
+    </div>
+
+    <div class="say">
+        <b class="lbl">Yang Diucapkan Saat Demo</b>
+        "Kalau kita centang Bandingkan Salah Pakai Z pada n=10, kelihatan langsung cakupan Selang Z turun di bawah 95%. Inilah bukti kenapa saat ragam populasi belum diketahui, kita wajib memakai Distribusi t."
+    </div>
+</div>
+
+<div class="section">
+    <h2>6. Cara Pakai Tab 1: Langkah 3 (Hitung Ukuran Sampel)</h2>
+    <p>
+        Klik tombol <b>3. Hitung Ukuran Sampel</b>. Halaman ini menjawab pertanyaan paling penting bagi pemilik toko:
+        <b>"Berapa banyak paket percobaan yang harus saya kirim supaya tebakannya pas tanpa boros biaya?"</b>
+    </p>
+    <div class="shot"><img src="../screenshots/04-step3-precision.png" alt="Tab 1 Langkah 3 Kurva Presisi"></div>
+    <p class="caption">Kurva Ukuran Sampel vs Presisi: semakin banyak paket (n), margin kesalahan turun mengikuti pola 1/&radic;n.</p>
+
+    <h3>Cara Menggunakan Langkah 3</h3>
+    <ol class="steps">
+        <li>Ketik angka di kotak <b>Target Presisi (&plusmn; jam)</b> di pojok kanan atas kartu (contoh: ketik <code>2.0</code> artinya tebakan boleh meleset maksimal 2 jam).</li>
+        <li>Lihat angka oranye <b>Butuh n &ge; ... paket</b> yang langsung muncul di sebelahnya.</li>
+        <li>Klik tombol <b>Terapkan n=...</b> untuk langsung mengubah ukuran sampel di seluruh simulasi ke angka rekomendasi tersebut.</li>
+        <li>Amati <b>titik hitam</b> pada grafik oranye: titik itu menunjukkan posisi jumlah paketmu sekarang dibandingkan garis hijau target presisi.</li>
+    </ol>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Pola 1/&radic;n:</b> aturan matematika yang membuat kesalahan turun cepat di awal (misal dari 10 ke 40 paket), lalu melambat saat paket sudah sangat banyak. Jadi menambah paket terus-menerus tidak selalu sebanding dengan biayanya.
+    </div>
+
+    <div class="tip">
+        <b>Tips Demo:</b> Klik tombol <b>Terapkan n=37</b> (atau sesuai angka yang muncul), lalu kembali ke Langkah 1. Tunjukkan ke dosen bahwa rentang selang kepercayaan langsung menyempit tajam.
+    </div>
+</div>

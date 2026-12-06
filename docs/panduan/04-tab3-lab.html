@@ -1,0 +1,51 @@
+<div class="section">
+    <h2>8. Cara Pakai Tab 3: Lab Bukti Rumus</h2>
+    <p>
+        Klik tab <b>Lab Teori Penduga</b> di bagian atas layar. Halaman ini menjawab pertanyaan klasik di kelas statistika:
+        <b>"Kenapa rumusnya harus begitu?"</b> Semua dijawab dengan bukti percobaan ribuan kali di komputer.
+    </p>
+    <div class="shot"><img src="../screenshots/06-tab3-lab.png" alt="Tab 3 Lab Teori Penduga"></div>
+    <p class="caption">Tab 3: Pembuktian empiris 3 kriteria penduga yang baik (Tak Bias, Efisien, dan Konsisten) menggunakan 3.000 percobaan Monte Carlo.</p>
+
+    <h3>Cara Menggunakan Tab 3</h3>
+    <ol class="steps">
+        <li>Di bagian kanan atas kartu kontrol, atur <b>Ukuran Sampel (n)</b> (default 10) dan <b>Jumlah Percobaan</b> (500 sampai 10.000 kali).</li>
+        <li>Klik tombol oranye <b>Jalankan Simulasi</b>. Ketiga grafik langsung menghitung ulang ribuan sampel acak.</li>
+        <li>Baca hasil di masing-masing kotak bukti:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:24%">Bukti Teori</th>
+                <th style="width:38%">Apa yang Ditampilkan Grafik?</th>
+                <th style="width:38%">Kesimpulan Sederhananya</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>1. Tak Bias</b><br>(Unbiasedness)</td>
+                <td>Grafik batang membandingkan Ragam Asli (&sigma;&sup2;), rumus dibagi <code>n - 1</code>, dan rumus dibagi <code>n</code>.</td>
+                <td>Membagi dengan <code>n - 1</code> (Koreksi Bessel) menghasilkan angka yang pas mendekati &sigma;&sup2;. Membagi dengan <code>n</code> selalu kekecilan.</td>
+            </tr>
+            <tr>
+                <td><b>2. Efisien</b><br>(Efficiency)</td>
+                <td>Grafik sebaran (histogram) Rata-rata Sampel (X&#772;) dibandingkan dengan Nilai Tengah (Median).</td>
+                <td>Kurva X&#772; lebih ramping dan rapat di tengah. Artinya X&#772; lebih stabil dan jarang meleset jauh dibanding Median.</td>
+            </tr>
+            <tr>
+                <td><b>3. Konsisten</b><br>(Consistency)</td>
+                <td>Grafik ragam X&#772; saat ukuran sampel diperbesar dari n=5 sampai n=100.</td>
+                <td>Garis turun mendekati nol. Semakin banyak paket yang kita cek, tebakan semakin dekat dengan kenyataan.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Tak Bias:</b> tebakan adil, tidak condong terlalu kecil atau terlalu besar.<br>
+        <b>Efisien:</b> tebakan stabil, tidak gampang loncat jauh dari angka asli.<br>
+        <b>Konsisten:</b> makin banyak data yang dikumpulkan, tebakan makin tepat.<br>
+        <b>Simulasi Monte Carlo:</b> cara komputer mengulang percobaan acak ribuan kali untuk menguji sebuah aturan.
+    </div>
+</div>

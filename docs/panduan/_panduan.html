@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Panduan Presentasi KirimStat</title><style>@page { size: A4; margin: 15mm 14mm 17mm; }
+* { box-sizing: border-box; }
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #18181b;
+    font-size: 10.2pt;
+    line-height: 1.55;
+    margin: 0;
+}
+h1, h2, h3 { color: #09090b; line-height: 1.25; }
+h2 {
+    font-size: 16.5pt;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #f96b07;
+}
+h3 { font-size: 11.5pt; margin: 12px 0 5px; color: #18181b; break-after: avoid; page-break-after: avoid; }
+p { margin: 6px 0; }
+code {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 9pt;
+    color: #c2410c;
+}
+.section { page-break-before: always; }
+
+/* Cover Page */
+.cover {
+    height: 256mm;
+    background: linear-gradient(145deg, #09090b 0%, #18181b 58%, #431407 100%);
+    color: #f4f4f5;
+    border-radius: 14px;
+    padding: 30mm 18mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.cover .eyebrow { color: #fb923c; font-weight: 800; letter-spacing: 2px; font-size: 9.5pt; text-transform: uppercase; }
+.cover .brand-row { display: flex; align-items: center; gap: 14px; margin: 14px 0 8px; }
+.cover .brand-row img { height: 52px; width: auto; }
+.cover h1 { color: #fff; font-size: 36pt; margin: 0; }
+.cover h1 span { color: #f96b07; }
+.cover .lead { font-size: 13pt; color: #d4d4d8; max-width: 145mm; margin-top: 10px; line-height: 1.5; }
+.cover .chips { margin-top: 16px; }
+.cover .chips span {
+    display: inline-block; margin: 4px 6px 0 0; padding: 5px 12px; border-radius: 99px;
+    border: 1px solid #52525b; background: rgba(255,255,255,0.05); color: #fff; font-size: 9.2pt;
+}
+.cover .meta { font-size: 9.8pt; color: #a1a1aa; line-height: 1.6; }
+.cover .meta code { background: #27272a; border-color: #3f3f46; color: #fdba74; }
+
+/* Screenshots */
+.shot {
+    margin: 8px 0 3px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    overflow: hidden;
+    page-break-inside: avoid;
+    background: #fff;
+    text-align: center;
+}
+.shot img { display: block; width: 100%; max-height: 112mm; object-fit: contain; margin: 0 auto; }
+.caption { font-size: 8.4pt; color: #71717a; margin: 0 0 8px; font-style: italic; }
+
+/* Callouts */
+.say {
+    background: #fff7ed;
+    border-left: 4px solid #f96b07;
+    padding: 9px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+}
+.say b.lbl { display: block; color: #c2410c; font-size: 8.5pt; letter-spacing: 1px; margin-bottom: 3px; text-transform: uppercase; }
+
+.note {
+    background: #f4f4f5;
+    border-left: 4px solid #3f3f46;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    color: #3f3f46;
+    page-break-inside: avoid;
+}
+.note b.lbl { display: block; color: #18181b; font-size: 8.2pt; letter-spacing: 0.8px; margin-bottom: 2px; text-transform: uppercase; }
+
+.tip {
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    color: #065f46;
+    page-break-inside: avoid;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.3pt; page-break-inside: avoid; }
+th, td { border: 1px solid #d4d4d8; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #18181b; color: #fff; font-weight: 700; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* Pills & Lists */
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-weight: 700; font-size: 8.5pt; }
+.g { background: #dcfce7; color: #166534; }
+.o { background: #ffedd5; color: #9a3412; }
+.r { background: #fee2e2; color: #991b1b; }
+.toc li { margin: 3px 0; }
+ol.steps li, ul.points li { margin: 4px 0; }
+.flow-box {
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fafafa;
+    margin: 10px 0;
+    page-break-inside: avoid;
+}
+</style></head><body><div class="cover">
+    <div>
+        <div class="eyebrow">Panduan Presentasi &bull; UAS Statistika Inferensial</div>
+        <div class="brand-row">
+            <img src="../../public/logo.png" alt="Logo KirimStat">
+            <h1>Kirim<span>Stat</span></h1>
+        </div>
+        <p class="lead">
+            Aplikasi web untuk menebak waktu kirim paket dengan aman. Cukup uji sedikit paket,
+            lihat rentang waktunya, lalu putuskan apakah janji pengiriman 48 jam aman dipakai.
+        </p>
+        <div class="chips">
+            <span>Simulasi 3 Langkah</span>
+            <span>Plot Caterpillar 100x</span>
+            <span>Perencana Jumlah Paket</span>
+            <span>Kalkulator Data &amp; CSV</span>
+            <span>Lab Bukti Rumus</span>
+        </div>
+    </div>
+    <div class="meta">
+        <b>Studi Kasus Utama:</b> Uji coba kurir baru pada rute Surabaya-Jakarta (target janji kirim 48 jam).<br>
+        <b>Jalankan lokal:</b> <code>npm run dev</code> lalu buka <code>http://localhost:5173</code><br>
+        <b>Versi web:</b> Siap dijalankan langsung di browser lewat Vercel tanpa instalasi.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Daftar Isi</h2>
+    <ol class="toc">
+        <li>Apa Itu KirimStat? (Penjelasan Sederhana)</li>
+        <li>Masalah yang Ingin Dipecahkan &amp; Tujuan Aplikasi</li>
+        <li>Alur Kerja Aplikasi KirimStat (Diagram)</li>
+        <li>Cara Pakai Tab 1: Panel Pengaturan Kiri &amp; Skenario Cepat</li>
+        <li>Cara Pakai Tab 1: Langkah 1 (Uji 1 Sampel Pilot)</li>
+        <li>Cara Pakai Tab 1: Langkah 2 (Simulasi 100 Kali &amp; Bukti Salah Pakai Z)</li>
+        <li>Cara Pakai Tab 1: Langkah 3 (Hitung Jumlah Paket Minimal)</li>
+        <li>Cara Pakai Tab 2: Kalkulator Data Sungguhan &amp; Upload CSV</li>
+        <li>Cara Pakai Tab 3: Lab Bukti Rumus (Tak Bias, Efisien, Konsisten)</li>
+        <li>Naskah Penjelasan ke Dosen (&plusmn; 1 Menit), Urutan Demo &amp; Antisipasi Pertanyaan</li>
+    </ol>
+
+    <h3>1. Apa Itu KirimStat?</h3>
+    <p>
+        Bayangkan kamu punya toko online dan ingin mencoba kurir baru untuk mengirim paket dari
+        <b>Surabaya ke Jakarta</b>. Kamu tidak mungkin mengirim 1.000 paket dulu hanya untuk tahu
+        kurirnya cepat atau lambat, karena ongkos kirimnya mahal.
+    </p>
+    <p>
+        <b>KirimStat</b> membantu kamu menebak lama waktu kirim asli dari kurir tersebut cukup dengan
+        mengirim sedikit paket percobaan (misalnya 10 paket). Aplikasi ini langsung menunjukkan
+        rentang waktu yang masuk akal dan memberi tahu apakah janji pengiriman 48 jam aman atau berisiko.
+    </p>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Pendugaan Parameter:</b> cara menebak angka asli dari semua paket hanya dengan melihat beberapa paket percobaan.<br>
+        <b>Sampel:</b> beberapa paket percobaan yang kita cek (misal 10 paket). <b>Populasi:</b> semua paket yang nantinya akan dikirim kurir.
+    </div>
+
+    <h3>2. Masalah yang Ingin Dipecahkan &amp; Tujuan Aplikasi</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%">Masalah di Lapangan</th>
+                <th style="width:36%">Apa yang Sering Salah?</th>
+                <th style="width:36%">Solusi di KirimStat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>1. Cuma lihat 1 angka rata-rata</b></td>
+                <td>Dari 10 paket, rata-ratanya bisa kebetulan cepat (misal 46 jam), padahal kurir aslinya lambat.</td>
+                <td>Menampilkan <b>Selang Kepercayaan</b> (batas tercepat sampai terlambat) dan peringatan otomatis.</td>
+            </tr>
+            <tr>
+                <td><b>2. Salah pilih rumus saat data sedikit</b></td>
+                <td>Tetap memakai rumus Z (untuk data besar) saat sifat kurir baru belum diketahui, sehingga tebakan terlalu sempit.</td>
+                <td>Memakai <b>Distribusi t</b> otomatis dan punya tombol bandingkan jika salah memakai Z.</td>
+            </tr>
+            <tr>
+                <td><b>3. Bingung harus uji berapa paket</b></td>
+                <td>Paket terlalu sedikit membuat tebakan ragu. Paket terlalu banyak bikin boros biaya kirim.</td>
+                <td>Menyediakan <b>Kurva Ukuran Sampel</b> untuk menghitung jumlah paket minimal sesuai target.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>SLA:</b> janji lama pengiriman ke pembeli di halaman checkout (contoh: paket sampai dalam 48 jam).<br>
+        <b>Selang Kepercayaan:</b> rentang tebakan (dari batas paling cepat sampai paling lambat) yang berisi nilai asli.
+    </div>
+</div>
+
+<div class="section">
+    <h2>3. Alur Kerja Aplikasi KirimStat</h2>
+    <p>
+        KirimStat dibagi menjadi 3 tab utama di bagian atas layar. Kamu bisa mulai dari simulasi untuk
+        melihat gambaran besarnya, lalu memasukkan data asli di kalkulator, dan melihat bukti rumusnya di lab.
+    </p>
+
+    <div class="flow-box">
+        <svg viewBox="0 0 820 215" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,Arial,sans-serif;">
+            <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f96b07"/>
+                </marker>
+            </defs>
+            <!-- Box 1 -->
+            <rect x="10" y="20" width="235" height="175" rx="10" fill="#fff7ed" stroke="#f96b07" stroke-width="2"/>
+            <text x="26" y="46" font-size="11" font-weight="800" fill="#ea580c">TAB 1: SIMULASI INTERAKTIF</text>
+            <text x="26" y="68" font-size="13" font-weight="700" fill="#18181b">Belajar Lewat 3 Langkah</text>
+            <text x="26" y="92" font-size="10.5" fill="#3f3f46">1. Uji 1 Sampel Pilot (n=10)</text>
+            <text x="26" y="112" font-size="10.5" fill="#3f3f46">2. Ulangi 100x (Plot Caterpillar)</text>
+            <text x="26" y="132" font-size="10.5" fill="#3f3f46">3. Hitung Paket Minimal (1/&#8730;n)</text>
+            <rect x="26" y="150" width="202" height="28" rx="6" fill="#f96b07"/>
+            <text x="127" y="168" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Hasil: Paham risiko &amp; ukuran n</text>
+
+            <line x1="248" y1="108" x2="285" y2="108" stroke="#f96b07" stroke-width="2.5" marker-end="url(#arr)"/>
+
+            <!-- Box 2 -->
+            <rect x="292" y="20" width="235" height="175" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="308" y="46" font-size="11" font-weight="800" fill="#059669">TAB 2: KALKULATOR DATA</text>
+            <text x="308" y="68" font-size="13" font-weight="700" fill="#18181b">Olah Data Sungguhan</text>
+            <text x="308" y="92" font-size="10.5" fill="#3f3f46">&bull; Ketik jam kirim atau upload CSV</text>
+            <text x="308" y="112" font-size="10.5" fill="#3f3f46">&bull; Hitung X&#772;, S, p&#770; &amp; rumus selang</text>
+            <text x="308" y="132" font-size="10.5" fill="#3f3f46">&bull; Gambar kurva distribusi t / Z</text>
+            <rect x="308" y="150" width="202" height="28" rx="6" fill="#059669"/>
+            <text x="409" y="168" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Hasil: Putusan SLA Hijau / Merah</text>
+
+            <line x1="530" y1="108" x2="567" y2="108" stroke="#f96b07" stroke-width="2.5" marker-end="url(#arr)"/>
+
+            <!-- Box 3 -->
+            <rect x="574" y="20" width="235" height="175" rx="10" fill="#f4f4f5" stroke="#3f3f46" stroke-width="2"/>
+            <text x="590" y="46" font-size="11" font-weight="800" fill="#3f3f46">TAB 3: LAB TEORI PENDUGA</text>
+            <text x="590" y="68" font-size="13" font-weight="700" fill="#18181b">Buktikan Rumus Statistika</text>
+            <text x="590" y="92" font-size="10.5" fill="#3f3f46">&bull; Tak Bias: kenapa dibagi (n-1)</text>
+            <text x="590" y="112" font-size="10.5" fill="#3f3f46">&bull; Efisien: X&#772; lebih stabil dr Median</text>
+            <text x="590" y="132" font-size="10.5" fill="#3f3f46">&bull; Konsisten: n besar, error kecil</text>
+            <rect x="590" y="150" width="202" height="28" rx="6" fill="#18181b"/>
+            <text x="691" y="168" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">Hasil: Bukti dari 3.000+ simulasi</text>
+        </svg>
+    </div>
+
+    <h3>Navigasi Bagian Atas (Header)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:28%">Tombol di Header</th>
+                <th style="width:36%">Apa yang Dilakukan?</th>
+                <th style="width:36%">Untuk Apa Fungsinya?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Simulasi Interaktif</b></td>
+                <td>Membuka halaman utama berisi 3 langkah simulasi Monte Carlo.</td>
+                <td>Untuk melihat langsung cara kerja selang kepercayaan secara visual.</td>
+            </tr>
+            <tr>
+                <td><b>Kalkulator Data</b></td>
+                <td>Membuka halaman input data mentah dan unggah file CSV.</td>
+                <td>Untuk menghitung selang kepercayaan dari data pengiriman asli.</td>
+            </tr>
+            <tr>
+                <td><b>Lab Teori Penduga</b></td>
+                <td>Membuka halaman percobaan ribuan kali untuk 3 syarat penduga.</td>
+                <td>Untuk membuktikan alasan matematis di balik rumus statistika.</td>
+            </tr>
+            <tr>
+                <td><b>Tombol Reset</b></td>
+                <td>Mengembalikan semua angka, slider, dan skenario ke setelan awal.</td>
+                <td>Memudahkan mulai ulang presentasi jika angka sudah diubah-ubah.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>4. Cara Pakai Tab 1: Panel Kiri &amp; Langkah 1</h2>
+    <div class="shot"><img src="../screenshots/01-step1-pilot.png" alt="Tab 1 Langkah 1"></div>
+    <p class="caption">Tampilan Tab 1 (Langkah 1): Skenario cepat di atas, pengaturan utama di kiri, dan hasil 1 sampel pilot di kanan.</p>
+
+    <h3>A. Tombol &amp; Penggeser di Panel Kiri (Apa Fungsinya?)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:27%">Kontrol / Tombol</th>
+                <th style="width:36%">Apa yang Terjadi Saat Dipakai?</th>
+                <th style="width:37%">Untuk Apa?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>4 Tombol Skenario (Atas)</b></td>
+                <td>Mengisi semua angka otomatis (Pilot Default n=10, Rekomendasi n=40, Kurir Lama A, Kurir Tidak Stabil).</td>
+                <td>Membandingkan kasus kurir baru, kurir stabil, dan kurir berantakan dengan 1 klik.</td>
+            </tr>
+            <tr>
+                <td><b>Slider Ukuran Sampel (n)</b></td>
+                <td>Mengubah jumlah paket percobaan dari 2 sampai 150 paket (bisa ketik sampai 300).</td>
+                <td>Melihat seberapa cepat rentang tebakan menyempit saat paket ditambah.</td>
+            </tr>
+            <tr>
+                <td><b>Tingkat Kepercayaan (90% / 95% / 99%)</b></td>
+                <td>Mengubah seberapa yakin kita ingin menebak rata-rata asli.</td>
+                <td>Melihat efeknya: makin tinggi persen keyakinan, rentang tebakan makin lebar.</td>
+            </tr>
+            <tr>
+                <td><b>Ragam Populasi (&sigma;)</b></td>
+                <td>Memilih <b>Tidak Diketahui (Uji t)</b> atau <b>Diketahui (Uji Z)</b>.</td>
+                <td>Menentukan rumus yang tepat. Kurir baru wajib pakai t karena sifatnya belum dikenal.</td>
+            </tr>
+            <tr>
+                <td><b>Pengaturan Populasi &amp; SLA</b></td>
+                <td>Menu lipat untuk mengubah &mu; (rata-rata asli), &sigma; (sebaran asli), target SLA, dan jumlah percobaan.</td>
+                <td>Menyesuaikan simulasi dengan kasus rute atau target jam kirim lainnya.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Cara Membaca Langkah 1 (Uji 1 Sampel Pilot)</h3>
+    <ol class="steps">
+        <li>Klik tombol oranye <b>Ambil 1 Sampel Baru</b> beberapa kali. Perhatikan angka <b>Rata-rata Sampel (X&#772;)</b> selalu berubah-ubah tiap diklik.</li>
+        <li>Lihat <b>3 Kartu Angka</b>: Kartu 1 adalah rata-rata sampel (X&#772;), Kartu 2 adalah sebaran sampel (S) dan persen paket tepat waktu, Kartu 3 adalah <b>Selang Kepercayaan</b>.</li>
+        <li>Lihat <b>Garis Visual</b>: titik oranye adalah X&#772;, garis hitam adalah rata-rata asli (&mu;). Jika batang berwarna <span class="pill g">Hijau</span> artinya tebakan kena &mu;. Jika <span class="pill r">Merah</span> artinya meleset.</li>
+        <li>Baca <b>Kotak Putusan</b> di bawah: kotak ini langsung menjawab apakah janji 48 jam aman, masih terlalu lebar, atau terlalu lambat.</li>
+    </ol>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Penduga Titik (X&#772;):</b> satu angka rata-rata dari paket percobaan saja. <b>Simpangan Baku (S):</b> ukuran seberapa jauh beda lama kirim antar paket (makin kecil makin stabil). <b>Margin Kesalahan (&plusmn;):</b> seberapa jauh tebakan bisa meleset ke kiri atau ke kanan.
+    </div>
+
+    <div class="say">
+        <b class="lbl">Yang Diucapkan Saat Demo</b>
+        "Coba lihat, dengan 10 paket saja, rata-rata sampel bisa berubah tiap kali saya klik Ambil 1 Sampel Baru. Karena rentangnya masih lebar, kita belum aman menjanjikan 48 jam di checkout."
+    </div>
+</div>
+
+<div class="section">
+    <h2>5. Cara Pakai Tab 1: Langkah 2 (Simulasi 100 Kali)</h2>
+    <p>
+        Klik tombol <b>2. Simulasi 100&times;</b> (atau tombol <b>Lanjut ke Langkah 2</b> di bawah).
+        Halaman ini membuktikan arti sebenarnya dari angka "Tingkat Kepercayaan 95%".
+    </p>
+    <div class="shot"><img src="../screenshots/02-step2-caterpillar.png" alt="Tab 1 Langkah 2 Plot Caterpillar"></div>
+    <p class="caption">Plot Caterpillar: 100 garis selang kepercayaan sekaligus terhadap garis vertikal rata-rata populasi (&mu; = 48 jam).</p>
+
+    <h3>Cara Menggunakan Langkah 2</h3>
+    <ol class="steps">
+        <li>Klik tombol <b>Ulangi 100 Percobaan</b> untuk mengocok ulang 100 uji coba sekaligus.</li>
+        <li>Lihat kartu <b>Cakupan Empiris</b>: menunjukkan berapa garis hijau yang menyentuh garis hitam &mu;. Pada tingkat kepercayaan 95%, angkanya akan selalu berada di sekitar 95 dari 100.</li>
+        <li>Perhatikan kartu <b>Nilai Kritis Aktif</b>: menampilkan angka pengali dari tabel distribusi t (atau Z) yang sedang dipakai.</li>
+    </ol>
+
+    <h3>Fitur Penting: Bandingkan Jika Salah Pakai Z</h3>
+    <p>
+        Centang kotak <b>Bandingkan jika salah pakai Z</b> di panel kiri saat mode <b>Ragam Tidak Diketahui</b> aktif.
+        Grafik langsung memunculkan garis abu-abu gelap untuk menunjukkan apa yang terjadi jika orang nekat memakai rumus Z pada sampel kecil (n=10).
+    </p>
+    <div class="shot"><img src="../screenshots/03-step2-wrong-z.png" alt="Bandingkan Salah Pakai Z"></div>
+    <p class="caption">Bukti under-coverage: Selang t (benar) menjaga cakupan sekitar 95%, sedangkan Selang Z (salah) turun karena rentangnya terlalu sempit.</p>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Plot Caterpillar:</b> gambar tumpukan garis selang kepercayaan dari banyak percobaan sekaligus (bentuknya mirip ulat bulu).<br>
+        <b>Cakupan Empiris:</b> persen tebakan yang benar-benar mengenai angka asli setelah percobaan diulang 100 kali.
+    </div>
+
+    <div class="say">
+        <b class="lbl">Yang Diucapkan Saat Demo</b>
+        "Kalau kita centang Bandingkan Salah Pakai Z pada n=10, kelihatan langsung cakupan Selang Z turun di bawah 95%. Inilah bukti kenapa saat ragam populasi belum diketahui, kita wajib memakai Distribusi t."
+    </div>
+</div>
+
+<div class="section">
+    <h2>6. Cara Pakai Tab 1: Langkah 3 (Hitung Ukuran Sampel)</h2>
+    <p>
+        Klik tombol <b>3. Hitung Ukuran Sampel</b>. Halaman ini menjawab pertanyaan paling penting bagi pemilik toko:
+        <b>"Berapa banyak paket percobaan yang harus saya kirim supaya tebakannya pas tanpa boros biaya?"</b>
+    </p>
+    <div class="shot"><img src="../screenshots/04-step3-precision.png" alt="Tab 1 Langkah 3 Kurva Presisi"></div>
+    <p class="caption">Kurva Ukuran Sampel vs Presisi: semakin banyak paket (n), margin kesalahan turun mengikuti pola 1/&radic;n.</p>
+
+    <h3>Cara Menggunakan Langkah 3</h3>
+    <ol class="steps">
+        <li>Ketik angka di kotak <b>Target Presisi (&plusmn; jam)</b> di pojok kanan atas kartu (contoh: ketik <code>2.0</code> artinya tebakan boleh meleset maksimal 2 jam).</li>
+        <li>Lihat angka oranye <b>Butuh n &ge; ... paket</b> yang langsung muncul di sebelahnya.</li>
+        <li>Klik tombol <b>Terapkan n=...</b> untuk langsung mengubah ukuran sampel di seluruh simulasi ke angka rekomendasi tersebut.</li>
+        <li>Amati <b>titik hitam</b> pada grafik oranye: titik itu menunjukkan posisi jumlah paketmu sekarang dibandingkan garis hijau target presisi.</li>
+    </ol>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Pola 1/&radic;n:</b> aturan matematika yang membuat kesalahan turun cepat di awal (misal dari 10 ke 40 paket), lalu melambat saat paket sudah sangat banyak. Jadi menambah paket terus-menerus tidak selalu sebanding dengan biayanya.
+    </div>
+
+    <div class="tip">
+        <b>Tips Demo:</b> Klik tombol <b>Terapkan n=37</b> (atau sesuai angka yang muncul), lalu kembali ke Langkah 1. Tunjukkan ke dosen bahwa rentang selang kepercayaan langsung menyempit tajam.
+    </div>
+</div>
+
+<div class="section">
+    <h2>7. Cara Pakai Tab 2: Kalkulator Data Sungguhan</h2>
+    <p>
+        Klik tab <b>Kalkulator Data</b> di bagian atas layar. Jika Tab 1 memakai angka buatan komputer,
+        Tab 2 dipakai untuk menghitung <b>data waktu kirim asli</b> dari catatan toko atau file Excel/CSV.
+    </p>
+    <div class="shot"><img src="../screenshots/05-tab2-calculator.png" alt="Tab 2 Kalkulator Data"></div>
+    <p class="caption">Tab 2: Input angka atau unggah CSV di kiri; ringkasan penduga titik, langkah rumus, kurva distribusi, dan putusan SLA di kanan.</p>
+
+    <h3>Cara Menggunakan Tab 2 (Langkah demi Langkah)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:26%">Bagian di Layar</th>
+                <th style="width:37%">Cara Pakainya</th>
+                <th style="width:37%">Apa yang Dihasilkan?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Kotak Input Data Mentah</b></td>
+                <td>Ketik angka jam pengiriman dipisah koma (contoh: <code>45.2, 51.4, 47.8</code>) atau klik <b>Unggah CSV/TXT</b>.</td>
+                <td>Sistem membaca semua angka valid secara otomatis dan menolak jika data kurang dari 2 angka (untuk uji t).</td>
+            </tr>
+            <tr>
+                <td><b>Pengaturan Uji (Kiri)</b></td>
+                <td>Pilih Tingkat Kepercayaan (90/95/99%), Status Ragam (t atau Z), Target SLA, dan Batas Tepat Waktu.</td>
+                <td>Menyesuaikan rumus dan batas penilaian SLA sesuai kebutuhan datamu.</td>
+            </tr>
+            <tr>
+                <td><b>1. Ringkasan Penduga Titik</b></td>
+                <td>Langsung terisi otomatis di sisi kanan atas.</td>
+                <td>Menampilkan jumlah data (n), Rata-rata (X&#772;), Simpangan Baku (S), dan Proporsi Tepat Waktu (p&#770;).</td>
+            </tr>
+            <tr>
+                <td><b>2. Langkah Perhitungan</b></td>
+                <td>Baca kotak rumus di bagian tengah kanan.</td>
+                <td>Menunjukkan rumus lengkap, nilai kritis, derajat bebas (v = n - 1), Margin Kesalahan, dan batas bawah-atas.</td>
+            </tr>
+            <tr>
+                <td><b>3. Kurva &amp; Putusan SLA</b></td>
+                <td>Lihat grafik lonceng dan kotak warna di paling bawah.</td>
+                <td>Menampilkan wilayah kepercayaan pada kurva t/Z serta status <span class="pill g">Aman</span>, <span class="pill o">Ragu</span>, atau <span class="pill r">Berisiko</span>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>File CSV:</b> file tabel sederhana (bisa disimpan dari Excel) yang berisi daftar angka dipisahkan tanda koma.<br>
+        <b>Derajat Bebas (v = n - 1):</b> angka penyesuaian khusus pada Distribusi t supaya tebakan lebih hati-hati saat datanya sedikit.<br>
+        <b>Proporsi Tepat Waktu (p&#770;):</b> persen paket percobaan yang datang tidak melewati batas jam telat (misal &le; 54 jam).
+    </div>
+
+    <div class="say">
+        <b class="lbl">Yang Diucapkan Saat Demo</b>
+        "Di Tab 2 ini, pengguna tidak perlu menghitung manual pakai kalkulator ilmiah. Cukup tempel angka jam kirim atau upload file CSV, semua langkah rumus t-distribution, kurva, sampai keputusan bisnis SLA langsung keluar."
+    </div>
+</div>
+
+<div class="section">
+    <h2>8. Cara Pakai Tab 3: Lab Bukti Rumus</h2>
+    <p>
+        Klik tab <b>Lab Teori Penduga</b> di bagian atas layar. Halaman ini menjawab pertanyaan klasik di kelas statistika:
+        <b>"Kenapa rumusnya harus begitu?"</b> Semua dijawab dengan bukti percobaan ribuan kali di komputer.
+    </p>
+    <div class="shot"><img src="../screenshots/06-tab3-lab.png" alt="Tab 3 Lab Teori Penduga"></div>
+    <p class="caption">Tab 3: Pembuktian empiris 3 kriteria penduga yang baik (Tak Bias, Efisien, dan Konsisten) menggunakan 3.000 percobaan Monte Carlo.</p>
+
+    <h3>Cara Menggunakan Tab 3</h3>
+    <ol class="steps">
+        <li>Di bagian kanan atas kartu kontrol, atur <b>Ukuran Sampel (n)</b> (default 10) dan <b>Jumlah Percobaan</b> (500 sampai 10.000 kali).</li>
+        <li>Klik tombol oranye <b>Jalankan Simulasi</b>. Ketiga grafik langsung menghitung ulang ribuan sampel acak.</li>
+        <li>Baca hasil di masing-masing kotak bukti:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:24%">Bukti Teori</th>
+                <th style="width:38%">Apa yang Ditampilkan Grafik?</th>
+                <th style="width:38%">Kesimpulan Sederhananya</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>1. Tak Bias</b><br>(Unbiasedness)</td>
+                <td>Grafik batang membandingkan Ragam Asli (&sigma;&sup2;), rumus dibagi <code>n - 1</code>, dan rumus dibagi <code>n</code>.</td>
+                <td>Membagi dengan <code>n - 1</code> (Koreksi Bessel) menghasilkan angka yang pas mendekati &sigma;&sup2;. Membagi dengan <code>n</code> selalu kekecilan.</td>
+            </tr>
+            <tr>
+                <td><b>2. Efisien</b><br>(Efficiency)</td>
+                <td>Grafik sebaran (histogram) Rata-rata Sampel (X&#772;) dibandingkan dengan Nilai Tengah (Median).</td>
+                <td>Kurva X&#772; lebih ramping dan rapat di tengah. Artinya X&#772; lebih stabil dan jarang meleset jauh dibanding Median.</td>
+            </tr>
+            <tr>
+                <td><b>3. Konsisten</b><br>(Consistency)</td>
+                <td>Grafik ragam X&#772; saat ukuran sampel diperbesar dari n=5 sampai n=100.</td>
+                <td>Garis turun mendekati nol. Semakin banyak paket yang kita cek, tebakan semakin dekat dengan kenyataan.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <b class="lbl">Catatan Istilah (Bahasa Sederhana)</b>
+        <b>Tak Bias:</b> tebakan adil, tidak condong terlalu kecil atau terlalu besar.<br>
+        <b>Efisien:</b> tebakan stabil, tidak gampang loncat jauh dari angka asli.<br>
+        <b>Konsisten:</b> makin banyak data yang dikumpulkan, tebakan makin tepat.<br>
+        <b>Simulasi Monte Carlo:</b> cara komputer mengulang percobaan acak ribuan kali untuk menguji sebuah aturan.
+    </div>
+</div>
+
+<div class="section">
+    <h2>9. Naskah Presentasi, Urutan Demo &amp; Antisipasi Pertanyaan</h2>
+
+    <h3>Naskah Penjelasan Singkat ke Dosen (&plusmn; 1 Menit)</h3>
+    <div class="say">
+        <b class="lbl">Naskah Siap Baca</b>
+        "Aplikasi kami, <b>KirimStat</b>, adalah simulator web untuk materi <b>Pendugaan Parameter</b> dengan studi kasus
+        pengujian kurir baru pada rute Surabaya-Jakarta. Masalah utamanya: tim logistik sering terjebak hanya melihat
+        satu angka rata-rata dari sampel kecil (misal 10 paket) untuk menjanjikan pengiriman 48 jam.<br><br>
+        Di <b>Tab 1</b>, kami bagi menjadi 3 langkah agar mudah dipahami: Langkah 1 menunjukkan bahaya penduga titik pada
+        1 sampel pilot, Langkah 2 menjalankan 100 percobaan Plot Caterpillar sekaligus membuktikan kenapa sampel kecil
+        wajib memakai Distribusi t bukan Z, dan Langkah 3 menghitung jumlah sampel minimal agar hemat biaya.<br><br>
+        Di <b>Tab 2</b>, pengguna bisa mengetik data pengiriman sungguhan atau mengunggah file CSV untuk langsung mendapat
+        langkah rumus, kurva distribusi, dan keputusan SLA. Terakhir di <b>Tab 3</b>, kami membuktikan 3 kriteria penduga
+        yang baik (Tak Bias, Efisien, Konsisten) lewat ribuan simulasi Monte Carlo."
+    </div>
+
+    <h3>Urutan Demo yang Disarankan (&plusmn; 5 Menit)</h3>
+    <ol class="steps">
+        <li><b>Buka Tab 1 (Langkah 1):</b> klik <b>Ambil 1 Sampel Baru</b> 2 sampai 3 kali. Tunjukkan bahwa X&#772; berubah terus dan rentang selangnya masih lebar di n=10.</li>
+        <li><b>Lanjut ke Langkah 2:</b> tunjukkan 100 garis Caterpillar dengan cakupan sekitar 95%. Centang <b>Bandingkan jika salah pakai Z</b> untuk menunjukkan cakupan Z turun.</li>
+        <li><b>Lanjut ke Langkah 3:</b> masukkan Target Presisi <code>2.0</code> jam, lalu klik tombol <b>Terapkan n=...</b> untuk memperlihatkan rentang menjadi jauh lebih sempit.</li>
+        <li><b>Pindah ke Tab 2 (Kalkulator Data):</b> tunjukkan input angka mentah / tombol unggah CSV, langkah perhitungan rumus t, kurva lonceng, dan kotak putusan SLA.</li>
+        <li><b>Pindah ke Tab 3 (Lab Teori Penduga):</b> klik <b>Jalankan Simulasi</b> (3.000 percobaan) lalu tunjukkan bukti pembagi <code>n - 1</code>, keunggulan X&#772; atas Median, dan kurva konsistensi.</li>
+    </ol>
+
+    <h3>Antisipasi Pertanyaan Dosen</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:36%">Pertanyaan yang Mungkin Muncul</th>
+                <th style="width:64%">Jawaban Singkat &amp; Jelas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Kapan pakai Distribusi t dan kapan pakai Distribusi Z?</b></td>
+                <td>Pakai <b>Distribusi t</b> saat simpangan baku populasi (&sigma;) tidak diketahui dan harus diduga dari sampel (S), terutama pada sampel kecil. Pakai <b>Distribusi Z</b> saat &sigma; populasi sudah diketahui pasti.</td>
+            </tr>
+            <tr>
+                <td><b>Apa arti Tingkat Kepercayaan 95% yang benar?</b></td>
+                <td>Jika kita mengulang pengambilan sampel 100 kali dengan cara yang sama, sekitar 95 dari 100 selang kepercayaan akan menangkap rata-rata populasi (&mu;) yang sebenarnya.</td>
+            </tr>
+            <tr>
+                <td><b>Kenapa ragam sampel S&sup2; dibagi (n - 1), bukan n?</b></td>
+                <td>Karena jika dibagi n, hasilnya rata-rata lebih kecil dari ragam populasi (&sigma;&sup2;) atau bias. Pembagi (n - 1) (Koreksi Bessel) membuatnya tak bias, seperti terbukti di Tab 3.</td>
+            </tr>
+            <tr>
+                <td><b>Bagaimana cara mempersempit Margin Kesalahan?</b></td>
+                <td>Cara terbaik adalah memperbesar ukuran sampel (n), karena margin kesalahan mengecil mengikuti pola <code>1/&radic;n</code> (terlihat di Langkah 3).</td>
+            </tr>
+            <tr>
+                <td><b>Aplikasi ini dibuat pakai teknologi apa?</b></td>
+                <td>Dibangun dengan React, TypeScript, Tailwind CSS, grafik Recharts, dan pustaka statistika <code>jstat</code> untuk perhitungan distribusi t dan Z yang eksak, lalu di-deploy di Vercel.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body></html>

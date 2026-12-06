@@ -1,0 +1,58 @@
+<div class="section">
+    <h2>9. Naskah Presentasi, Urutan Demo &amp; Antisipasi Pertanyaan</h2>
+
+    <h3>Naskah Penjelasan Singkat ke Dosen (&plusmn; 1 Menit)</h3>
+    <div class="say">
+        <b class="lbl">Naskah Siap Baca</b>
+        "Aplikasi kami, <b>KirimStat</b>, adalah simulator web untuk materi <b>Pendugaan Parameter</b> dengan studi kasus
+        pengujian kurir baru pada rute Surabaya-Jakarta. Masalah utamanya: tim logistik sering terjebak hanya melihat
+        satu angka rata-rata dari sampel kecil (misal 10 paket) untuk menjanjikan pengiriman 48 jam.<br><br>
+        Di <b>Tab 1</b>, kami bagi menjadi 3 langkah agar mudah dipahami: Langkah 1 menunjukkan bahaya penduga titik pada
+        1 sampel pilot, Langkah 2 menjalankan 100 percobaan Plot Caterpillar sekaligus membuktikan kenapa sampel kecil
+        wajib memakai Distribusi t bukan Z, dan Langkah 3 menghitung jumlah sampel minimal agar hemat biaya.<br><br>
+        Di <b>Tab 2</b>, pengguna bisa mengetik data pengiriman sungguhan atau mengunggah file CSV untuk langsung mendapat
+        langkah rumus, kurva distribusi, dan keputusan SLA. Terakhir di <b>Tab 3</b>, kami membuktikan 3 kriteria penduga
+        yang baik (Tak Bias, Efisien, Konsisten) lewat ribuan simulasi Monte Carlo."
+    </div>
+
+    <h3>Urutan Demo yang Disarankan (&plusmn; 5 Menit)</h3>
+    <ol class="steps">
+        <li><b>Buka Tab 1 (Langkah 1):</b> klik <b>Ambil 1 Sampel Baru</b> 2 sampai 3 kali. Tunjukkan bahwa X&#772; berubah terus dan rentang selangnya masih lebar di n=10.</li>
+        <li><b>Lanjut ke Langkah 2:</b> tunjukkan 100 garis Caterpillar dengan cakupan sekitar 95%. Centang <b>Bandingkan jika salah pakai Z</b> untuk menunjukkan cakupan Z turun.</li>
+        <li><b>Lanjut ke Langkah 3:</b> masukkan Target Presisi <code>2.0</code> jam, lalu klik tombol <b>Terapkan n=...</b> untuk memperlihatkan rentang menjadi jauh lebih sempit.</li>
+        <li><b>Pindah ke Tab 2 (Kalkulator Data):</b> tunjukkan input angka mentah / tombol unggah CSV, langkah perhitungan rumus t, kurva lonceng, dan kotak putusan SLA.</li>
+        <li><b>Pindah ke Tab 3 (Lab Teori Penduga):</b> klik <b>Jalankan Simulasi</b> (3.000 percobaan) lalu tunjukkan bukti pembagi <code>n - 1</code>, keunggulan X&#772; atas Median, dan kurva konsistensi.</li>
+    </ol>
+
+    <h3>Antisipasi Pertanyaan Dosen</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:36%">Pertanyaan yang Mungkin Muncul</th>
+                <th style="width:64%">Jawaban Singkat &amp; Jelas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Kapan pakai Distribusi t dan kapan pakai Distribusi Z?</b></td>
+                <td>Pakai <b>Distribusi t</b> saat simpangan baku populasi (&sigma;) tidak diketahui dan harus diduga dari sampel (S), terutama pada sampel kecil. Pakai <b>Distribusi Z</b> saat &sigma; populasi sudah diketahui pasti.</td>
+            </tr>
+            <tr>
+                <td><b>Apa arti Tingkat Kepercayaan 95% yang benar?</b></td>
+                <td>Jika kita mengulang pengambilan sampel 100 kali dengan cara yang sama, sekitar 95 dari 100 selang kepercayaan akan menangkap rata-rata populasi (&mu;) yang sebenarnya.</td>
+            </tr>
+            <tr>
+                <td><b>Kenapa ragam sampel S&sup2; dibagi (n - 1), bukan n?</b></td>
+                <td>Karena jika dibagi n, hasilnya rata-rata lebih kecil dari ragam populasi (&sigma;&sup2;) atau bias. Pembagi (n - 1) (Koreksi Bessel) membuatnya tak bias, seperti terbukti di Tab 3.</td>
+            </tr>
+            <tr>
+                <td><b>Bagaimana cara mempersempit Margin Kesalahan?</b></td>
+                <td>Cara terbaik adalah memperbesar ukuran sampel (n), karena margin kesalahan mengecil mengikuti pola <code>1/&radic;n</code> (terlihat di Langkah 3).</td>
+            </tr>
+            <tr>
+                <td><b>Aplikasi ini dibuat pakai teknologi apa?</b></td>
+                <td>Dibangun dengan React, TypeScript, Tailwind CSS, grafik Recharts, dan pustaka statistika <code>jstat</code> untuk perhitungan distribusi t dan Z yang eksak, lalu di-deploy di Vercel.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

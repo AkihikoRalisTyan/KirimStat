@@ -2,12 +2,11 @@ import { useState } from 'react';
 import {
   Activity,
   Calculator,
-  FlaskConical,
   RotateCcw,
   Truck,
 } from 'lucide-react';
 
-export type TabId = 'simulator' | 'calculator' | 'lab';
+export type TabId = 'simulator' | 'calculator';
 
 interface HeaderProps {
   activeTab: TabId;
@@ -39,12 +38,6 @@ export function Header({
       label: 'Kalkulator Data',
       shortLabel: 'Kalkulator',
       icon: Calculator,
-    },
-    {
-      id: 'lab',
-      label: 'Lab Teori Penduga',
-      shortLabel: 'Lab Teori',
-      icon: FlaskConical,
     },
   ];
 

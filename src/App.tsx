@@ -2,7 +2,6 @@ import { useCallback, useMemo, useState } from 'react';
 import { Header, type TabId } from './components/Header';
 import { Tab1Simulator } from './components/Tab1Simulator';
 import { Tab2Calculator } from './components/Tab2Calculator';
-import { Tab3EstimatorLab } from './components/Tab3EstimatorLab';
 import {
   DEFAULT_CONFIG,
   type PresetItem,
@@ -132,10 +131,6 @@ export function App() {
             defaultOnTime={config.onTimeThreshold}
             defaultKnownSigma={config.sigma}
           />
-        )}
-
-        {activeTab === 'lab' && (
-          <Tab3EstimatorLab mu={config.mu} sigma={config.sigma} />
         )}
       </main>
     </div>
